@@ -132,6 +132,12 @@ async function run() {
       res.json({ id: req.user.id, role: req.user.role, email: req.user.email, })
     })
 
+    app.post('/api/logout',(req,res)=>{
+      res.clearCookie('eBookToken')
+
+      res.status(200).json({message:'logout'})
+    })
+
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
